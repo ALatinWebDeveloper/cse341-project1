@@ -5,8 +5,8 @@ const doc = {
         title: 'Contacts API',
         description: 'A simple API for managing contacts',
     },
-    host: 'localhost:8080',
-    schemes: ['http']
+    host: 'project1-js8k.onrender.com',
+    schemes: ['https']
 };
 
 const outputFile = './swagger-output.json';
