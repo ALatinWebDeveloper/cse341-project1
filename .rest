@@ -1,1 +1,11 @@
 GET https://project1-js8k.onrender.com/contacts
+GET https://project1-js8k.onrender.com/contacts/665a1c2e3b4d5f6a7b8c9d01
+POST https://project1-js8k.onrender.com/contacts HTTP/1.1
+Content-Type: application/json
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "example@gmail.com"
+    "favoriteColor": "blue",
+    "birthday": "1990-01-01"
+}
