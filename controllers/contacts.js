@@ -12,7 +12,7 @@ const getAll = async (req, res) => {
 
 const getSingle = async (req, res) => {
     //#swagger.tags = ['Hello world'];
-
+    const userId = new ObjectId(req.params.id);
     const contacts = await mongodb.getDb().db().collection('contacts').find({ _id: req.params.id });
     contacts.toArray().then((contacts) => {
         res.setHeader('Content-Type', 'application/json');
@@ -43,6 +43,7 @@ const createContact = async (req, res) => {
 
 const updateContact = async (req, res) => {
     //#swagger.tags = ['Hello world'];
+    const userId = new ObjectId(req.params.id);
 
     const updatedContact = {
         firstName: req.body.firstName,
@@ -51,7 +52,7 @@ const updateContact = async (req, res) => {
         favoriteColor: req.body.favoriteColor,
         birthday: req.body.birthday
     };
-    const response = await mongodb.getDb().db().collection('contacts').updateOne({ _id: req.params.id }, { $set: updatedContact });
+    const response = await mongodb.getDb().db().collection('contacts').updateOne({ _id: userId }, { $set: updatedContact });
     if (response.modifiedCount === 0) {
         res.status(404).json({ message: 'Contact not found' });
     } else {
