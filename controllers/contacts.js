@@ -2,6 +2,7 @@ const mongodb = require('../data/database');
 const ObjectId = require('mongodb').ObjectId;
 
 const getAll = async (req, res) => {
+    //#swagger.tags = ['Hello world'];
     const contacts = await mongodb.getDb().db().collection('contacts').find();
     contacts.toArray().then((contacts) => {
         res.setHeader('Content-Type', 'application/json');
@@ -10,7 +11,7 @@ const getAll = async (req, res) => {
 }
 
 const getSingle = async (req, res) => {
-
+    //#swagger.tags = ['Hello world'];
     const userId = new ObjectId(req.params.id);
     const contacts = await mongodb.getDb().db().collection('contacts').find({ _id: req.params.id });
     contacts.toArray().then((contacts) => {
@@ -24,7 +25,7 @@ const getSingle = async (req, res) => {
 };
 
 const createContact = async (req, res) => {
-
+    //#swagger.tags = ['Hello world'];
     const newContact = {
         firstName: req.body.firstName,
         lastName: req.body.lastName,
@@ -41,7 +42,7 @@ const createContact = async (req, res) => {
 };
 
 const updateContact = async (req, res) => {
-
+    //#swagger.tags = ['Hello world'];
     const userId = new ObjectId(req.params.id);
 
     const updatedContact = {
@@ -60,6 +61,7 @@ const updateContact = async (req, res) => {
 };
 
 const deleteContact = async (req, res) => {
+    //#swagger.tags = ['Hello world'];
     const userId = new ObjectId(req.params.id);
     const response = await mongodb.getDb().db().collection('contacts').deleteOne({ _id: userId });
     if (response.deletedCount === 0) {
