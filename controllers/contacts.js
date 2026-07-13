@@ -13,7 +13,7 @@ const getAll = async (req, res) => {
 const getSingle = async (req, res) => {
     //#swagger.tags = ['Hello world'];
     const userId = new ObjectId(req.params.id);
-    const contacts = await mongodb.getDb().db().collection('contacts').find({ _id: req.params.id });
+    const contacts = await mongodb.getDb().db().collection('contacts').find({ _id: userId });
     contacts.toArray().then((contacts) => {
         res.setHeader('Content-Type', 'application/json');
         res.status(200).json(contacts[0]);
