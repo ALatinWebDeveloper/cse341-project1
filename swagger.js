@@ -6,7 +6,7 @@ const doc = {
         description: 'A simple API for managing contacts',
     },
     host: 'localhost:3000',
-    schemes: ['http, https'],
+    schemes: ['http'],
 };
 
 const outputFile = './swagger-output.json';
