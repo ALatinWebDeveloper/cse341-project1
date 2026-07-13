@@ -5,7 +5,7 @@ const doc = {
         title: 'Contacts API',
         description: 'A simple API for managing contacts',
     },
-    host: 'localhost:3000',
+    host: 'https://project1-js8k.onrender.com',
     schemes: ['https']
 };
 
