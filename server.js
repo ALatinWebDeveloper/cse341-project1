@@ -14,6 +14,10 @@ app.use((req, res, next) => {
 });
 app.use('/', require('./routes'));
 
+process.on('Uncaought exception', (err, origin) => {
+    console.error(process.stderr.fd, 'There was an uncaught error:', err + 'Origin:', origin);
+});
+
 mongodb.initDb((err) => {
     if (err) {
         console.log(err);
